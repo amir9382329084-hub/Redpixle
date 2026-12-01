@@ -361,7 +361,45 @@
       <a href="admin.html" class="admin-entry-link">ورود مدیریت</a>
     </div>
   </footer>
+<div class="rp-marquee">
+  <div class="rp-marquee-track">
+    <span>REDPIXEL • طراحی سایت • طراحی لوگو • توسعه وب •</span>
+    <span>REDPIXEL • طراحی سایت • طراحی لوگو • توسعه وب •</span>
+  </div>
+</div>
 
+<style>
+.rp-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: #111;
+  color: #d4a6ff;
+  padding: 15px 0;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.rp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rpMove 18s linear infinite;
+}
+
+.rp-marquee-track span {
+  font-size: 18px;
+  font-weight: bold;
+  padding-right: 30px;
+}
+
+@keyframes rpMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="java.js" defer></script>
