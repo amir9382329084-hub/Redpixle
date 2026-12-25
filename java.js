@@ -142,3 +142,38 @@
     contactForm.reset();
   });
 })();
+const introMessages = [
+    "سلام، من امیرحسین هستم.",
+    "طراح گرافیک و متخصص ادیت ویدیو.",
+    "با تجربه‌ای بیش از ۵ سال در دنیای دیجیتال.",
+    "خلق تجربه‌های بصری منحصر به فرد.",
+    "از طراحی لوگو تا توسعه وب، در کنار شما هستم."
+];
+
+let currentIndex = 0;
+const textElement = document.getElementById('intro-text');
+
+function updateText() {
+    // ۱. ابتدا متن را محو کن
+    textElement.classList.remove('visible');
+    textElement.classList.add('hidden');
+
+    setTimeout(() => {
+        // ۲. متن را عوض کن (بعد از اتمام انیمیشن محو شدن)
+        currentIndex = (currentIndex + 1) % introMessages.length;
+        textElement.textContent = introMessages[currentIndex];
+
+        // ۳. متن جدید را ظاهر کن
+        textElement.classList.remove('hidden');
+        textElement.classList.add('visible');
+    }, 1000); // این زمان باید با transition در CSS هماهنگ باشد
+}
+
+// اجرای اولیه برای اینکه اولین جمله نمایش داده شود
+window.addEventListener('DOMContentLoaded', () => {
+    textElement.textContent = introMessages[0];
+    textElement.classList.add('visible');
+    
+    // تنظیم بازه زمانی برای تغییر جملات (هر ۴ ثانیه یکبار)
+    setInterval(updateText, 4000);
+});
