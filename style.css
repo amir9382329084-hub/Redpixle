@@ -1104,3 +1104,132 @@ img { max-width: 100%; display: block; }
     padding: 1.4rem;
   }
 }
+/* استایل بخش گالری پروژه‌ها */
+.projects-gallery {
+    padding: 5rem 0;
+    background-color: var(--bg-primary);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.project-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 26, 26, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+}
+
+.project-logo img {
+    max-width: 60%;
+    max-height: 60%;
+    object-fit: contain;
+}
+
+.project-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.project-info p {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* افکت‌های هاور (Hover) */
+.project-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px var(--accent-glow);
+}
+
+.project-card:hover .project-logo {
+    transform: scale(1.1) rotate(5deg);
+    background: rgba(255, 26, 26, 0.15);
+}
+
+/* ادامه کد CSS قبلی */
+.project-card:hover h3 {
+    color: var(--accent);
+}
+
+/* واکنش‌گرا سازی برای موبایل و تبلت */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .project-card {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-grid {
+        grid-template-columns: 1fr; /* در موبایل‌های خیلی کوچک، کارت‌ها زیر هم بیایند */
+    }
+}
+.intro-text-container {
+    width: 100%;
+    height: 100px; /* ارتفاع ثابت برای جلوگیری از پریدن صفحه */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    overflow: hidden;
+}
+
+.intro-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    text-align: center;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    opacity: 0;
+    transform: translateY(20px); /* شروع از پایین برای افکت ورود */
+}
+
+/* کلاس کمکی برای نمایش متن */
+.intro-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* کلاس کمکی برای محو شدن */
+.intro-text.hidden {
+    opacity: 0;
+    transform: translateY(-20px); /* موقع رفتن به سمت بالا برود */
+}
+
+@media (max-width: 768px) {
+    .intro-text {
+        font-size: 1.2rem;
+    }
+}
